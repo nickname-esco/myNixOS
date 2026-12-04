@@ -55,6 +55,7 @@ in {
 
   # Cursor applied system-wide
   home.pointerCursor = {
+    enable = true;
     name = "catppuccin-mocha-dark-cursors";
     package = pkgs.catppuccin-cursors.mochaDark;
     size = 24;
@@ -64,7 +65,7 @@ in {
   # Qt apps follow GTK theme
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
     style = {
       name = "adwaita-dark";
       package = pkgs.adwaita-qt;

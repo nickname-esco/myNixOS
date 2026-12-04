@@ -1,30 +1,31 @@
 {pkgs, ...}: {
   boot = {
     initrd = {
-      verbose = false;
-      systemd.enable = true;
       luks.devices = {
         "cryptnixos" = {
           device = "/dev/disk/by-label/cryptnixos";
         };
         "cryptroot" = {
           device = "/dev/disk/by-label/cryptroot";
-          preLVM = true;
         };
       };
     };
+
     kernelPackages = pkgs.linuxPackages;
     kernelModules = ["v4l2loopback"];
     extraModulePackages = [pkgs.linuxPackages.v4l2loopback];
+
     kernelParams = [
       "quiet"
       "udev.log_level=3"
       "systemd.show_status=auto"
     ];
+
     kernel.sysctl = {
       "vm.max_map_count" = 262144;
       "fs.inotify.max_user_watches" = 524288;
     };
+
     loader = {
       timeout = 0;
       efi.canTouchEfiVariables = true;
@@ -34,6 +35,7 @@
         consoleMode = "max";
       };
     };
+
     plymouth = {
       enable = true;
       theme = "deus_ex";
@@ -43,7 +45,9 @@
         })
       ];
     };
+
     consoleLogLevel = 3;
+
     binfmt.registrations.appimage = {
       wrapInterpreterInShell = false;
       interpreter = "${pkgs.appimage-run}/bin/appimage-run";

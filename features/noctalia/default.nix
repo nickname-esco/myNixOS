@@ -1,32 +1,14 @@
-{
-  inputs,
-  lib,
-  ...
-}: let
+{inputs, ...}: let
+  # Noctalia v5 uses TOML. This replaces the old v4 settings.json.
   noctaliaSettings =
-    builtins.fromJSON (builtins.readFile ./settings.json);
+    builtins.fromTOML (builtins.readFile ./settings.toml);
 in {
   imports = [
     inputs.noctalia.homeModules.default
   ];
 
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = true;
-
-    settings = lib.recursiveUpdate noctaliaSettings {
-      bar = {
-        backgroundOpacity = 0.75;
-      };
-
-      ui = {
-        panelBackgroundOpacity = 0.82;
-      };
-
-      colorSchemes = {
-        useWallpaperColors = false;
-        predefinedScheme = "GitHub Dark";
-        darkMode = true;
-      };
-    };
+    settings = noctaliaSettings;
   };
 }
