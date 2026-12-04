@@ -3,6 +3,7 @@
   system.autoUpgrade = {
     enable = true;
     dates = "weekly";
+    flake = "/home/bahri/.myNixOS#nixos";
   };
 
   nix = {

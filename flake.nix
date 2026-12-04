@@ -2,21 +2,25 @@
   description = "Bahri's Flake!";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # NixOS 26.11
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # Home Manager 26.11
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Nixvim 26.11
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak";
-    };
+    # Flatpak
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
 
+    # Noctalia
     noctalia = {
       url = "github:noctalia-dev/noctalia/v4.7.7";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,7 +29,6 @@
 
   outputs = inputs: let
     system = "x86_64-linux";
-
     lib = inputs.nixpkgs.lib;
     pkgs = inputs.nixpkgs.legacyPackages.${system};
 
