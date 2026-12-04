@@ -1,0 +1,56 @@
+# Noctalia v5 config (replaces the v4 settings.json).
+# Anything you change in the Settings GUI is saved separately to
+# ~/.local/state/noctalia/settings.toml and wins over this file.
+# Run `noctalia config validate` after editing.
+
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "builtin"
+builtin = "Nord"          # built-ins: Ayu, Catppuccin, Dracula, Eldritch, Gruvbox, Kanagawa, Noctalia, Nord, Rosé Pine, Tokyo-Night
+sync_color_scheme = true
+
+[shell]
+font_family = "JetBrainsMono Nerd Font"
+
+[dock]
+enabled = false
+
+[bar.default]
+position = "top"
+enabled = true
+auto_hide = false
+background_opacity = 0.75
+radius = 12
+margin_edge = 4           # floating bar, like v4 barType = "floating"
+margin_ends = 4
+widget_spacing = 6
+capsule = false
+start  = ["launcher", "workspaces", "active_window"]
+center = ["clock"]
+end    = ["tray", "notifications", "volume", "brightness", "control-center"]
+
+[widget.clock]
+type = "clock"
+format = "{:%-I:%M %p %a, %b %d}"
+vertical_format = "{:%H\n%M}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+font_family = "JetBrainsMono Nerd Font"
+
+[widget.workspaces]
+show_labels = true
+label_source = "id"
+labels_only_when_occupied = true
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.active_window]
+max_length = 145
+
+[widget.tray]
+hide_passive = true
+
+[widget.volume]
+device = "output"
+show_label = false
