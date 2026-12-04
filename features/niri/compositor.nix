@@ -5,7 +5,7 @@
 }: let
   terminal = "kitty";
 
-  noctaliaBin = "/home/${username}/.nix-profile/bin/noctalia-shell";
+  noctaliaBin = "/home/${username}/.nix-profile/bin/noctalia";
 
   layoutModule = import ./layout.nix {};
 

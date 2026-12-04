@@ -11,7 +11,7 @@
 
       // Noctalia launcher
       Mod+Space hotkey-overlay-title="Open Noctalia Launcher" {
-          spawn "noctalia-shell" "ipc" "call" "launcher" "toggle";
+          spawn "noctalia" "msg" "panel-toggle" "launcher";
       }
 
       // Apps
