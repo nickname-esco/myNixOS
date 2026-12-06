@@ -34,6 +34,9 @@
     };
   };
 
+  # Nix
+  nix.package = pkgs.nixVersions.latest;
+
   # System Version
   system.stateVersion = "26.11";
 }
