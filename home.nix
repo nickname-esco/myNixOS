@@ -12,7 +12,7 @@
   home = {
     username = "bahri";
     homeDirectory = "/home/bahri";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   home.sessionVariables = {
